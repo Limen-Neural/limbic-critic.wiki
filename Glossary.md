@@ -1,0 +1,26 @@
+# Glossary
+
+| Term | Definition |
+|------|------------|
+| **Environment** | Trait for external objective (+ optional vol/surprise/stress) |
+| **SimpleCritic** | Stateless non-negative dopamine mapping |
+| **TDCritic** | Stateful TD + EMA critic; signed dopamine |
+| **ModulatorVector** | Local 4-float neuromod output |
+| **TD error** | `objective_t − objective_{t−1}` |
+| **EMA** | Exponential moving average of TD errors (`alpha`) |
+| **Norepinephrine** | Stress channel (was named cortisol in older docs) |
+| **Serotonin** | Volatility / risk channel |
+| **Acetylcholine** | Surprise / focus channel |
+| **Zero-dep** | Empty Cargo dependencies |
+
+## See Also
+
+- [Home](Home)
+- [Critics](Critics)
+- [Environment Trait](Environment-Trait)
+
+---
+
+*Last updated: July 29, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `103e85c` (main)*
