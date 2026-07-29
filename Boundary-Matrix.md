@@ -1,5 +1,9 @@
 # Boundary Matrix
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Source of truth in-repo: [`docs/BOUNDARY_MATRIX.md`](https://github.com/Limen-Neural/limbic-critic/blob/main/docs/BOUNDARY_MATRIX.md) (LIM-9 / GH#9).
 
 ## Layer table
