@@ -8,7 +8,7 @@
 
 ```toml
 [dependencies]
-limbic-critic = { git = "https://github.com/Limen-Neural/limbic-critic" }
+limbic-critic = "0.3.0"
 ```
 
 No features; empty `[dependencies]` on the library.
@@ -32,8 +32,11 @@ let env = StubEnv { objective: 0.75, surprise: 0.3 };
 let simple: ModulatorVector = SimpleCritic::assess(&env);
 // dopamine in [0, 1], acetylcholine == surprise (clamped)
 
-let mut td = TDCritic::new(0.1);
+let mut td = TDCritic::new(0.1).expect("alpha in (0, 1]");
 let first = td.assess(&env); // dopamine in [-1, 1] after tanh(EMA)
+
+// Poisoning-safe path: rejects NaN / +-inf without updating TDCritic state
+let checked = SimpleCritic::try_assess(&env).expect("finite observation");
 ```
 
 ## Example binary
@@ -65,6 +68,6 @@ cargo llvm-cov --all-features --lcov --output-path lcov.info
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*

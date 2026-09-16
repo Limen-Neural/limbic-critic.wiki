@@ -38,6 +38,6 @@ Source of truth in-repo: [`docs/BOUNDARY_MATRIX.md`](https://github.com/Limen-Ne
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*

@@ -9,12 +9,14 @@
 On push/PR to `main`:
 
 - Checkout SHA-pinned, no credentials persist
-- Stable Rust + clippy + rustfmt
+- Pinned Rust 1.98.1 everywhere (`rust-version`, `rust-toolchain.toml`, CI/coverage pins must agree — CI fails otherwise)
 - Swatinem rust-cache
+- Build and Test matrix: ubuntu, macOS, Windows (`fail-fast: false`); fmt/doc Linux-only
 - `cargo fmt --check`
 - `cargo clippy --all-targets --all-features -- -D warnings`
 - **`cargo doc --no-deps --all-features`** with `RUSTDOCFLAGS=-D warnings` (PR #36)
 - `cargo build` / `cargo test --all-features`
+- `cargo package` job: closed-by-default exact-inventory diff of `cargo package --list` (GH#72)
 
 ## `coverage.yml` — Codecov
 
@@ -24,9 +26,13 @@ Separate observability workflow:
 - `cargo llvm-cov nextest --all-features --profile ci --lcov`
 - Upload lcov + JUnit via Codecov actions (token when present)
 
-## Qodana
+## SonarQube + Linear Release
 
-`qodana_code_quality.yml` + `qodana.yaml` for static analysis.
+`sonarqube.yml` (SonarQube Cloud, needs `SONAR_TOKEN`) and `linear-release.yml` (syncs GitHub into the Linear `limbic-critic 0.3.0` release; completes on `v*` tags).
+
+## Removed
+
+Qodana Cloud scan (was `qodana_code_quality.yml` + `qodana.yaml`) — membership expired and removed; Clippy and Codecov remain.
 
 ## Local bar
 
@@ -39,6 +45,6 @@ cargo doc --no-deps --all-features
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*

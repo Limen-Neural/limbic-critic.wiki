@@ -8,8 +8,10 @@
 pub mod critic;
 pub mod environment;
 pub mod modulators;
+pub mod error;
 
-pub use critic::{SimpleCritic, TDCritic};
+pub use critic::{InvalidAlpha, SimpleCritic, TDCritic};
+pub use error::{CriticError, CriticField, NonFiniteKind};
 pub use environment::Environment;
 pub use modulators::ModulatorVector;
 ```
@@ -20,6 +22,6 @@ No free functions beyond inherent methods on the critics. No features.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*

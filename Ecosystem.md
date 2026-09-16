@@ -15,6 +15,8 @@
 
 **No Cargo dependencies** from limbic-critic to those siblings — integration is application-side.
 
+Published as `limbic-critic 0.3.0` on [crates.io](https://crates.io/crates/limbic-critic) with docs on [docs.rs](https://docs.rs/limbic-critic/0.3.0): `cargo add limbic-critic`.
+
 ## Related
 
 - [Architecture](Architecture)
@@ -23,6 +25,6 @@
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*

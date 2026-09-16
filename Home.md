@@ -4,9 +4,9 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-**Neuromodulatory reward shaping and RL critic functions for SNNs.**
+**Neuromodulatory reward-shaping primitive for SNN plasticity systems (not a full actor-critic or RL framework).**
 
-**Version:** 0.2.0 | **Edition:** 2024 | **MSRV:** 1.85 | **License:** MIT OR Apache-2.0
+**Version:** 0.3.0 (first crates.io publish) | **Edition:** 2024 | **MSRV:** 1.98.1 | **License:** MIT OR Apache-2.0
 
 Translates any external objective into biological neuromodulator concentrations for reward-modulated learning (e.g. neuromod `rm_stdp`). Pure computation: **zero crate dependencies**, no I/O, no domain-specific environments.
 
@@ -51,6 +51,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main, through PR #36)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main, through PR #36)*

@@ -24,7 +24,7 @@ No history. Negative objectives → dopamine 0 (no signed reward).
 ## `TDCritic` (stateful)
 
 ```rust
-TDCritic::new(alpha: f32)  // EMA learning rate in (0, 1]
+TDCritic::new(alpha: f32) -> Result<Self, InvalidAlpha>  // alpha in (0, 1]; NaN/inf rejected
 td.assess(env: &impl Environment) -> ModulatorVector  // &mut self
 ```
 
@@ -49,6 +49,10 @@ td.assess(env: &impl Environment) -> ModulatorVector  // &mut self
 
 First call treats previous objective as `0.0`.
 
+## Checked path (`try_assess`)
+
+`SimpleCritic::try_assess` and `TDCritic::try_assess` return `Result<ModulatorVector, CriticError>` and reject NaN / +-inf on every channel they read (`CriticField::Objective/Volatility/Surprise/Stress`, plus `TdError`/`EmaReward` intermediates for TD). A failed `try_assess` does **not** update `prev_objective` or the EMA, so later valid samples are unaffected. The plain `assess` methods keep IEEE `f32` passthrough for compatibility (a non-finite TD objective poisons later steps) — new callers should use `try_assess`.
+
 ## Choosing
 
 | Need | Use |
@@ -60,6 +64,6 @@ First call treats previous objective as `0.0`.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `103e85c` (main)*
+*Last updated: September 16, 2026*
+*Updated by: OpenCode agent*
+*Package tip reference: `9bf0c79` (main)*
