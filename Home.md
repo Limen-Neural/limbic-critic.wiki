@@ -22,6 +22,7 @@ Translates any external objective into biological neuromodulator concentrations 
 
 | Page | Description |
 |------|-------------|
+| [Overview](Overview) | Wiki map and sources |
 | [Getting Started](Getting-Started) | Install, example, develop |
 | [Project Structure](Project-Structure) | Modules and layout |
 | [Architecture](Architecture) | Ownership and pipeline |
@@ -51,6 +52,8 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: OpenCode agent*
-*Package tip reference: `9bf0c79` (main, through PR #36)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `bf948a7` (main, through PR #36)*
+
+*Devin DeepWiki: [limbic-critic](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/limbic-critic?branch=main) @ `bf948a7`*

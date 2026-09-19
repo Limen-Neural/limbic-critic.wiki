@@ -26,6 +26,6 @@ CI uses `cargo llvm-cov nextest` → lcov + Codecov (see [CI and Quality](CI-and
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: OpenCode agent*
-*Package tip reference: `9bf0c79` (main)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `bf948a7` (main)*

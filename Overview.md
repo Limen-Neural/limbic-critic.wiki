@@ -4,7 +4,7 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **Limen-Neural/limbic-critic**, grounded in package `main` @ `9bf0c79`.
+Wiki map for **Limen-Neural/limbic-critic**, grounded in package `main` @ `bf948a7`.
 
 Devin org wiki (if available):  
 https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/limbic-critic?branch=main
@@ -29,6 +29,6 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/limbic-cri
 
 ---
 
-*Last updated: September 16, 2026*
-*Updated by: OpenCode agent*
-*Package tip reference: `9bf0c79` (main)*
+*Last updated: September 18, 2026*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `bf948a7` (main)*
