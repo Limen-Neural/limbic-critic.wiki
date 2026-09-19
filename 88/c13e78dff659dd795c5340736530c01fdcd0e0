@@ -1,0 +1,19 @@
+Home.md
+  s_b8415157e709db::t_81be0fd8d2ec9d 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "88c13e78dff659dd795c5340736530c01fdcd0e0",
+  "prompts": {},
+  "sessions": {
+    "s_b8415157e709db": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "island-beat",
+        "model": "unknown"
+      },
+      "human_author": "Raul Cardenas Montoya <montoyaraul34@gmail.com>"
+    }
+  }
+}
