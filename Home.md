@@ -6,12 +6,30 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `bf948a71`, branch `main`),
-> mirrored by **Devin (Cognition)** 2026-09-18 against `main` @ `bf948a7`.
->
+**Neuromodulatory reward-shaping primitive for SNN plasticity systems (not a full actor-critic or RL framework).**
+
+**Version:** 0.3.0 (first crates.io publish) | **Edition:** 2024 | **MSRV:** 1.98.1 | **License:** MIT OR Apache-2.0
+
+
+
+
+> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `bf948a71`, branch `main`) by **Devin (Cognition)** against `main` @ `bf948a7`.
 > Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/limbic-critic?branch=main)
 
-## Pages
+## Start here
+
+| Section | What's inside |
+|---------|---------------|
+| [1. Overview](1-Overview) | The limbic-critic crate serves as the computational "limbic system" within the Limen-Neural ecosystem. Its pri… |
+| [2. Core Architecture](2-Core-Architecture) | The limbic-critic crate is structured around a unidirectional data flow: an external system implements the The… |
+| [3. Usage Guide](3-Usage-Guide) | Practical guide for integrating limbic-critic into your codebase: implementing the Environment trait, choosing… |
+| [4. Ecosystem Boundaries and Governance](4-Ecosystem-Boundaries-and-Governance) | This page defines the operational, architectural, and governance limits of limbic-critic within the Limen-Neur… |
+| [5. Quality, CI and Release Infrastructure](5-Quality-CI-and-Release-Infrastructure) | This page provides a high-level overview of the testing methodologies, continuous integration workflows, cover… |
+| [6. Licensing and REUSE Compliance](6-Licensing-and-REUSE-Compliance) | The limbic-critic crate is distributed under a dual-license model (MIT OR Apache-2.0) and adopts the REUSE sta… |
+| [7. Glossary](7-Glossary) | This page provides technical definitions for codebase-specific terms, biological metaphors, reinforcement lear… |
+
+<details>
+<summary><b>Full index</b> — 28 pages</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Project Purpose and Mission](1.1-Project-Purpose-and-Mission)
@@ -41,3 +59,11 @@
 - [6.1. MIT and Apache-2.0 Dual License](6.1-MIT-and-Apache-20-Dual-License)
 - [6.2. REUSE.toml and SPDX Annotations](6.2-REUSEtoml-and-SPDX-Annotations)
 - [7. Glossary](7-Glossary)
+
+</details>
+
+---
+
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `bf948a7` (main)*
