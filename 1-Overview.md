@@ -16,9 +16,9 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `limbic-critic` crate serves as the computational "limbic system" within the Limen-Neural ecosystem. Its primary function is **reward shaping**: translating abstract objective metrics from an external environment into biological neuromodulator concentrations used to drive synaptic plasticity in Spiking Neural Networks (SNNs) [README.md:1-7]().
+The `limbic-critic` crate serves as the computational "limbic system" within the Limen-Neural ecosystem. Its primary function is **reward shaping**: translating abstract objective metrics from an external environment into biological neuromodulator concentrations used to drive synaptic plasticity in Spiking Neural Networks (SNNs) [README.md:1-8]().
 
-This library acts as a pure-computation bridge between high-level performance indicators and neuromodulatory mechanisms [README.md:9-13](). By abstracting the "critic" logic, it allows SNN models to remain agnostic to the specific domain they are operating in, whether it be a physical simulation, financial data, or robotic control [README.md:15-21]().
+This library acts as a pure-computation bridge between high-level performance indicators and neuromodulatory mechanisms [README.md:10-14](). By abstracting the "critic" logic, it allows SNN models to remain agnostic to the specific domain they are operating in, whether it be a physical simulation, financial data, or robotic control [README.md:16-22]().
 
 ### System Context Diagram
 
@@ -28,38 +28,38 @@ The following diagram illustrates how `limbic-critic` interacts with the broader
 ```mermaid
 graph TD
     subgraph "External_Domain"
-        [Environment] ["Environment Trait Implementation"]
+        Environment["Environment Trait Implementation"]
     end
 
     subgraph "limbic-critic_Crate"
-        [Critic] ["SimpleCritic / TDCritic"]
-        [ModulatorVector] ["ModulatorVector"]
+        Critic["SimpleCritic / TDCritic"]
+        ModulatorVector["ModulatorVector"]
     end
 
     subgraph "Supervisor_App_Layer"
-        [Bridge] ["Bridge Adapter (plasticity-lab)"]
+        Bridge["Bridge Adapter (plasticity-lab)"]
     end
 
     subgraph "neuromod_Crate"
-        [RMSTDP] ["neuromod::rm_stdp"]
+        RMSTDP["neuromod::rm_stdp"]
     end
 
-    [Environment] -- "provides objective/volatility/stress" --> [Critic]
-    [Critic] -- "assess() / try_assess()" --> [ModulatorVector]
-    [ModulatorVector] -- "dopamine/serotonin/norepinephrine" --> [Bridge]
-    [Bridge] -- "NeuroModulators" --> [RMSTDP]
+    Environment -- "provides objective/volatility/stress" --> Critic
+    Critic -- "assess() / try_assess()" --> ModulatorVector
+    ModulatorVector -- "dopamine/serotonin/norepinephrine" --> Bridge
+    Bridge -- "NeuroModulators" --> RMSTDP
 ```
-Sources: [src/lib.rs:5-13](), [README.md:46-57](), [docs/ARCHITECTURE.md:24-35]()
+Sources: [src/lib.rs:5-13](), [README.md:47-58](), [docs/ARCHITECTURE.md:24-35]()
 
 ---
 
 ### Project Purpose and Mission
 
-The mission of `limbic-critic` is to provide a generalized engine for neuromodulatory signals. It does not handle I/O or SNN simulation itself; instead, it focuses on the mathematical mapping of "error" and "success" into constrained `f32` vectors representing biological modulators like Dopamine, Serotonin, Acetylcholine, and Norepinephrine [README.md:9-21](). It is explicitly **not** a full actor-critic framework, learned value function, or RL training framework [README.md:8-9]().
+The mission of `limbic-critic` is to provide a generalized engine for neuromodulatory signals. It does not handle I/O or SNN simulation itself; instead, it focuses on the mathematical mapping of "error" and "success" into constrained `f32` vectors representing biological modulators like Dopamine, Serotonin, Acetylcholine, and Norepinephrine [README.md:10-22](). It is explicitly **not** a full actor-critic framework, learned value function, or RL training framework [README.md:9-10]().
 
 For details on the crate's mission, its role as a pure-computation reward shaping primitive, and its position in the Limen-Neural stack, see **[Project Purpose and Mission](#1.1)**.
 
-Sources: [README.md:7-24](), [docs/ARCHITECTURE.md:15-21]()
+Sources: [README.md:8-25](), [docs/ARCHITECTURE.md:15-21]()
 
 ---
 
@@ -78,29 +78,29 @@ The codebase is organized into four core modules (`critic`, `environment`, `erro
 ```mermaid
 graph LR
     subgraph "src/environment.rs"
-        [Environment] ["Environment Trait"]
+        Environment["Environment Trait"]
     end
 
     subgraph "src/critic.rs"
-        [SimpleCritic] ["SimpleCritic"]
-        [TDCritic] ["TDCritic"]
+        SimpleCritic["SimpleCritic"]
+        TDCritic["TDCritic"]
     end
 
     subgraph "src/error.rs"
-        [CriticError] ["CriticError"]
+        CriticError["CriticError"]
     end
 
     subgraph "src/modulators.rs"
-        [ModulatorVector] ["ModulatorVector"]
+        ModulatorVector["ModulatorVector"]
     end
 
-    [UserDomain] -. "Implements" .-> [Environment]
-    [Environment] -- "Passed to assess() / try_assess()" --> [SimpleCritic]
-    [Environment] -- "Passed to assess() / try_assess()" --> [TDCritic]
-    [SimpleCritic] -- "returns" --> [ModulatorVector]
-    [TDCritic] -- "returns" --> [ModulatorVector]
-    [SimpleCritic] -- "may return" --> [CriticError]
-    [TDCritic] -- "may return" --> [CriticError]
+    UserDomain -. "Implements" .-> Environment
+    Environment -- "Passed to assess() / try_assess()" --> SimpleCritic
+    Environment -- "Passed to assess() / try_assess()" --> TDCritic
+    SimpleCritic -- "returns" --> ModulatorVector
+    TDCritic -- "returns" --> ModulatorVector
+    SimpleCritic -- "may return" --> CriticError
+    TDCritic -- "may return" --> CriticError
 ```
 Sources: [src/lib.rs:5-13](), [src/error.rs:125-133]()
 
@@ -112,8 +112,8 @@ For details on the crate root re-exports and module declarations, see **[Public 
 
 The repository follows standard Rust conventions, utilizing `Cargo.toml` for dependency management and build optimization.
 
-*   **Zero Runtime Dependencies**: The crate has no runtime dependencies to ensure it remains domain-agnostic and portable [README.md:109-112](). Notably, `neuromod` is a forbidden direct dependency to maintain architectural boundaries [README.md:97-101]().
-*   **Build Metadata**: The crate specifies an MSRV of Rust 1.98.1 (`rust-version` in `Cargo.toml`), edition 2024, and release LTO profiles [README.md:40]().
+*   **Zero Runtime Dependencies**: The crate has no runtime dependencies to ensure it remains domain-agnostic and portable [README.md:110-113](). Notably, `neuromod` is a forbidden direct dependency to maintain architectural boundaries [README.md:98-102]().
+*   **Build Metadata**: The crate specifies an MSRV of Rust 1.99.0 (`rust-version` in `Cargo.toml`), edition 2024, and release LTO profiles [README.md:41](), [Cargo.toml:6]().
 *   **Artifacts & Packaging**: Closed-by-default crates.io include surface and strict packaging checks are enforced in CI.
 
 For a full breakdown of the directory layout, Cargo configuration, and docs.rs metadata, see **[Repository Structure and Build Configuration](#1.2)**.
@@ -124,8 +124,8 @@ Sources: [README.md:40](), [docs/BOUNDARY_MATRIX.md:1-50]()
 
 ### Usage Overview
 
-Integrating `limbic-critic` involves implementing the `Environment` trait for your specific domain, selecting an appropriate critic (`SimpleCritic` or `TDCritic`), handling validation via `try_assess`, and passing the resulting `ModulatorVector` to an application bridge [README.md:63-75]().
+Integrating `limbic-critic` involves implementing the `Environment` trait for your specific domain, selecting an appropriate critic (`SimpleCritic` or `TDCritic`), handling validation via `try_assess`, and passing the resulting `ModulatorVector` to an application bridge [README.md:64-76]().
 
 For a practical guide, step-by-step implementation examples, and version history, see **[Usage Guide](#3)**.
 
-Sources: [README.md:63-75](), [examples/generic_environment.rs:1-30]()
+Sources: [README.md:64-76](), [examples/generic_environment.rs:1-30]()

@@ -54,7 +54,7 @@ For detailed documentation on mock environments, clamping behaviors, TD calculat
 
 ## 5.2 CI Pipeline and Package Surface Enforcement
 
-The automated validation pipeline is defined in `.github/workflows/ci.yml`. It runs across a multi-OS matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) using SHA-pinned GitHub Actions for supply-chain security [.github/workflows/ci.yml:10-27](). A dedicated MSRV lockstep script validates that `Cargo.toml`, `rust-toolchain.toml`, and workflow pins remain strictly aligned on Rust `1.98.1` [.github/workflows/ci.yml:42-83](). Additionally, the `package` job enforces a closed-by-default exact-inventory diff of `cargo package` contents to prevent unintended file leaks [.github/workflows/ci.yml:112-171]().
+The automated validation pipeline is defined in `.github/workflows/ci.yml`. It runs across a multi-OS matrix (`ubuntu-latest`, `macos-latest`, `windows-latest`) using SHA-pinned GitHub Actions for supply-chain security [.github/workflows/ci.yml:10-27](). A dedicated MSRV lockstep script validates that `Cargo.toml`, `rust-toolchain.toml`, and workflow pins remain strictly aligned on Rust `1.99.0` [.github/workflows/ci.yml:42-83](). Additionally, the `package` job enforces a closed-by-default exact-inventory diff of `cargo package` contents to prevent unintended file leaks [.github/workflows/ci.yml:112-171]().
 
 **CI Validation Workflow**
 ```mermaid
@@ -109,6 +109,21 @@ graph TD
 Sources: [.github/workflows/coverage.yml:32-62](), [rust-toolchain.toml:7-10]()
 
 For complete details on coverage thresholds, `nextest.toml` configuration, and static analysis integrations, see [Coverage and Static Analysis](#5.3).
+
+---
+
+### README status badges
+
+Since PR #77 the README header carries four badges [README.md:3-6]():
+
+| Badge | Target |
+| :--- | :--- |
+| CI | `ci.yml` workflow status on `main` |
+| codecov | Codecov project for `Limen-Neural/limbic-critic` (fed by `coverage.yml`) |
+| Maintainability | Qlty project page `qlty.sh/gh/Limen-Neural/projects/limbic-critic` |
+| License | MIT OR Apache-2.0 |
+
+The Qlty badge is a maintainability score from an external service. The repo has no Qlty config file. CodeScene code health is also tracked outside the repo: PR #78 refactored `src/critic.rs` to recover its CodeScene score (see [Critic Implementations](2.2-Critic-Implementations)).
 
 ---
 

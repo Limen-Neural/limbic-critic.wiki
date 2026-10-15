@@ -42,43 +42,43 @@ graph TD
     TD -- "returns" --> MV
     MV -- "consumed by" --> RL_Logic
 ```
-Sources: [README.md:7-18](), [examples/generic_environment.rs:9-28](), [examples/generic_environment.rs:37-51]()
+Sources: [README.md:8-19](), [examples/generic_environment.rs:9-28](), [examples/generic_environment.rs:37-51]()
 
 ---
 
 ### 1. Implementing the Environment Trait
 
-To use the library, you must implement the `Environment` trait for your state container. This trait acts as the abstraction layer, ensuring that the critics remain domain-agnostic [README.md:28-29]().
+To use the library, you must implement the `Environment` trait for your state container. This trait acts as the abstraction layer, ensuring that the critics remain domain-agnostic [README.md:29-30]().
 
-*   **Objective**: A scalar value representing the current success or score of the state (e.g., PnL, accuracy, game score) [examples/generic_environment.rs:11-16](). It serves as the primary metric for reward or TD target calculation [README.md:20-24]().
-*   **Volatility**: Represents the rate of change or risk in the environment, mapping to **serotonin** [README.md:36-38]().
-*   **Surprise**: Represents environmental novelty or unexpected transitions, mapping to **acetylcholine** [README.md:36-38]().
-*   **Stress**: Represents system instability or pressure (such as hardware metrics or telemetry), mapping to **norepinephrine** [README.md:36-38]().
+*   **Objective**: A scalar value representing the current success or score of the state (e.g., PnL, accuracy, game score) [examples/generic_environment.rs:11-16](). It serves as the primary metric for reward or TD target calculation [README.md:21-25]().
+*   **Volatility**: Represents the rate of change or risk in the environment, mapping to **serotonin** [README.md:37-39]().
+*   **Surprise**: Represents environmental novelty or unexpected transitions, mapping to **acetylcholine** [README.md:37-39]().
+*   **Stress**: Represents system instability or pressure (such as hardware metrics or telemetry), mapping to **norepinephrine** [README.md:37-39]().
 
 For a step-by-step guide on normalization ranges, default implementations, and trait object usage, see **[Implementing the Environment Trait](#3.1)**.
 
-Sources: [README.md:27-39](), [examples/generic_environment.rs:11-28]()
+Sources: [README.md:28-40](), [examples/generic_environment.rs:11-28]()
 
 ---
 
 ### 2. Choosing a Critic Implementation
 
-The library provides two primary ways to assess an environment. Both return a `ModulatorVector` struct, which contains bounded `f32` fields for dopamine, serotonin, acetylcholine, and norepinephrine [README.md:36-38]().
+The library provides two primary ways to assess an environment. Both return a `ModulatorVector` struct, which contains bounded `f32` fields for dopamine, serotonin, acetylcholine, and norepinephrine [README.md:37-39]().
 
 | Feature | `SimpleCritic` | `TDCritic` |
 | :--- | :--- | :--- |
-| **State** | Stateless | Stateful (tracks `prev_objective` and `ema_reward`) [README.md:20-22]() |
-| **Dopamine Logic** | Direct clamped mapping of `objective()` [README.md:30-31]() | TD error from successive objective deltas [README.md:20-24]() |
+| **State** | Stateless | Stateful (tracks `prev_objective` and `ema_reward`) [README.md:21-23]() |
+| **Dopamine Logic** | Direct clamped mapping of `objective()` [README.md:31-32]() | TD error from successive objective deltas [README.md:21-25]() |
 | **Primary Use Case** | Reflex-based rewards / direct state evaluation | Tasks requiring incremental "improvement" signals |
-| **Complexity** | Low | Medium (requires initialization with `alpha`) [README.md:44-44]() |
+| **Complexity** | Low | Medium (requires initialization with `alpha`) [README.md:45]() |
 
 #### SimpleCritic
-`SimpleCritic` translates environmental observations directly into neuromodulators without considering historical states. It is ideal for environments where the current absolute state is its own reward signal [README.md:30-31]().
+`SimpleCritic` translates environmental observations directly into neuromodulators without considering historical states. It is ideal for environments where the current absolute state is its own reward signal [README.md:31-32]().
 
 #### TDCritic
-`TDCritic` tracks an exponential moving average (EMA) of objective deltas (`objective − prev_objective`) [README.md:20-22](). It maps the resulting prediction error into signed dopamine via a `tanh` activation, and `|delta|.tanh()` into acetylcholine [README.md:20-24](). Note that this is a reward-shaping primitive, not an actor-critic learning loop [README.md:7-9]().
+`TDCritic` tracks an exponential moving average (EMA) of objective deltas (`objective − prev_objective`) [README.md:21-23](). It maps the resulting prediction error into signed dopamine via a `tanh` activation, and `|delta|.tanh()` into acetylcholine [README.md:21-25](). Note that this is a reward-shaping primitive, not an actor-critic learning loop [README.md:8-10]().
 
-Sources: [README.md:7-38](), [examples/generic_environment.rs:31-53]()
+Sources: [README.md:8-39](), [examples/generic_environment.rs:31-53]()
 
 ---
 
@@ -114,7 +114,7 @@ cargo run --example generic_environment
 
 For a deep dive into the `GenericEnv` implementation, error handling (`try_assess`), and interpreting the output values, see **[GenericEnv Example Walkthrough](#3.2)**.
 
-Sources: [README.md:57-61](), [examples/generic_environment.rs:30-54]()
+Sources: [README.md:58-62](), [examples/generic_environment.rs:30-54]()
 
 ---
 
@@ -123,4 +123,4 @@ Sources: [README.md:57-61](), [examples/generic_environment.rs:30-54]()
 *   **[GenericEnv Example Walkthrough](#3.2)**: A line-by-line analysis of the provided `generic_environment.rs` example, demonstrating sequential objective processing and the differences between `SimpleCritic` and `TDCritic`.
 *   **[Version History and Migration](#3.3)**: Digest of CHANGELOG.md including `try_assess` error handling, `ModulatorVector` updates, and migration guidance.
 
-Sources: [README.md:76-96]()
+Sources: [README.md:77-97]()

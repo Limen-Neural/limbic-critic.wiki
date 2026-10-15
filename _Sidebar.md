@@ -11,6 +11,7 @@
 - [2.2.2. TDCritic: Temporal Difference Learning](2.2.2-TDCritic-Temporal-Difference-Learning)
 - [2.2.3. Error Handling and Numerical Safety](2.2.3-Error-Handling-and-Numerical-Safety)
 - [2.3. ModulatorVector Output Structure](2.3-ModulatorVector-Output-Structure)
+- [2.4. Architecture Contract](2.4-Architecture-Contract)
 - [3. Usage Guide](3-Usage-Guide)
 - [3.1. Implementing the Environment Trait](3.1-Implementing-the-Environment-Trait)
 - [3.2. GenericEnv Example Walkthrough](3.2-GenericEnv-Example-Walkthrough)
