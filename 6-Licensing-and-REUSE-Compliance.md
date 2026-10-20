@@ -15,7 +15,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-The `limbic-critic` crate is distributed under a dual-license model (**MIT OR Apache-2.0**) and adopts the **REUSE** standard to manage licensing and copyright metadata across the repository. This guarantees complete clarity for users, downstream integrators, and automated compliance tooling regarding terms of use, patent grants, and contribution conditions [REUSE.toml:1-41]().
+The `limbic-critic` crate is distributed under a dual-license model (**MIT OR Apache-2.0**) and adopts the **REUSE** standard to manage licensing and copyright metadata across the repository. This guarantees complete clarity for users, downstream integrators, and automated compliance tooling regarding terms of use, patent grants, and contribution conditions [REUSE.toml:1-42]().
 
 This is a PARENT page. For detailed breakdowns of the legal terms or the annotation configuration, refer to the following child pages:
 - [MIT and Apache-2.0 Dual License](#6.1) — Terms of `LICENSE-MIT` and `LICENSE-APACHE-2.0`, and what the dual-license model means for users and contributors.
@@ -42,11 +42,11 @@ For full terms and contribution policies, see [MIT and Apache-2.0 Dual License](
 
 ## REUSE and SPDX Compliance Tooling
 
-The repository uses the **REUSE** specification to ensure every file contains machine-readable copyright and license information. The configuration is centralized in `REUSE.toml`, which defines package-level metadata and annotations across four distinct file domains (source/examples, documentation/configuration, workflows, and binary assets) [REUSE.toml:1-41]().
+The repository uses the **REUSE** specification to ensure every file contains machine-readable copyright and license information. The configuration is centralized in `REUSE.toml`, which defines package-level metadata and annotations across four distinct file domains (source/examples, documentation/configuration, workflows, and binary assets) [REUSE.toml:1-42]().
 
 For full details on the TOML schema and validation rules, see [REUSE.toml and SPDX Annotations](#6.2).
 
-Sources: [REUSE.toml:1-41]()
+Sources: [REUSE.toml:1-42]()
 
 ---
 
@@ -86,7 +86,7 @@ graph TD
     CRATE -- "Governs" --> ENV_MOD
     CRATE -- "Governs" --> MOD_MOD
 ```
-Sources: [LICENSE-MIT:3](), [LICENSE-APACHE-2.0:1-5](), [REUSE.toml:10-41]()
+Sources: [LICENSE-MIT:3](), [LICENSE-APACHE-2.0:1-5](), [REUSE.toml:10-42]()
 
 ---
 
@@ -121,4 +121,4 @@ flowchart TD
     DERIVATIVE -- "Section 4b Change Notices" --> MOD_FILES["Modified Files"]
     DERIVATIVE -- "Section 4c Retain Notices" --> REPO
 ```
-Sources: [LICENSE-APACHE-2.0:48-64](), [LICENSE-APACHE-2.0:89-121](), [REUSE.toml:1-41]()
+Sources: [LICENSE-APACHE-2.0:48-64](), [LICENSE-APACHE-2.0:89-121](), [REUSE.toml:1-42]()

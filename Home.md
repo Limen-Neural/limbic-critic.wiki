@@ -27,7 +27,7 @@ README badges: CI · Codecov · Qlty Maintainability · License ([details](5-Qua
 
 
 
-> Originally mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `bf948a71`) by **Devin (Cognition)**. Refreshed 2026-10-15 against `main` @ `4f04c49` by Wiki Keeper (Grok Bot): the code wins wherever it disagrees with the mirror.
+> Originally mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `bf948a71`) by **Devin (Cognition)**. Refreshed 2026-10-20 against `main` @ `9e36ce2` by Wiki Keeper (Grok Bot): the code wins wherever it disagrees with the mirror.
 > Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/limbic-critic?branch=main)
 
 ## Start here
@@ -79,6 +79,6 @@ README badges: CI · Codecov · Qlty Maintainability · License ([details](5-Qua
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-20*
 *Updated by: Wiki Keeper (Grok Bot): MSRV 1.99.0 (#79), critic domain types (#78), README badges (#77), citation line remap, 13 Mermaid fixes. Earlier mirror by Devin (Cognition)*
 *Package tip reference: `4f04c49` (main)*
