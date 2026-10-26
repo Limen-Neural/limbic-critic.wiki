@@ -80,5 +80,5 @@ README badges: CI · Codecov · Qlty Maintainability · License ([details](5-Qua
 ---
 
 *Last updated: 2026-10-20*
-*Updated by: Wiki Keeper (Grok Bot): MSRV 1.99.0 (#79), critic domain types (#78), README badges (#77), citation line remap, 13 Mermaid fixes. Earlier mirror by Devin (Cognition)*
+*Updated by: Wiki Keeper (Grok Bot): REUSE lint CI job (#93, ca5e830), GH#84 changelog citation (#94), MSRV 1.99.0 (#79), critic domain types (#78), README badges (#77), citation line remap, 13 Mermaid fixes. Earlier mirror by Devin (Cognition)*
 *Package tip reference: `4f04c49` (main)*

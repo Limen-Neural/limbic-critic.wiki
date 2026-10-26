@@ -76,8 +76,11 @@ graph LR
     MSRV --> LS
     P --> INV
     INV --> PS
+    R["reuse job"] --> RL["REUSE / SPDX licensing"]
 ```
-Sources: [.github/workflows/ci.yml:10-171]()
+Since [#93](https://github.com/Limen-Neural/limbic-critic/pull/93) a third job, `reuse`, runs `fsfe/reuse-action` (SHA-pinned v5.0.0) so licensing regressions fail CI ([5.2](5.2-CI-Pipeline-and-Package-Surface-Enforcement#the-reuse-job-reuse-lint)).
+
+Sources: [.github/workflows/ci.yml:10-185]()
 
 For details on the validate matrix, MSRV script logic, and the closed-by-default package inventory, see [CI Pipeline and Package Surface Enforcement](#5.2).
 
